@@ -148,3 +148,35 @@
     @apply text-sm;
   }
 }
+
+/* ponytail: vertical snap = one section per scroll; scroll-padding clears the fixed navbar.
+   mandatory = hard snap every scroll; switch to `y proximity` if tall panels feel trapped. */
+html {
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 4rem;
+  scroll-behavior: smooth; /* smooth anchor jumps from the sitemap / nav dots */
+}
+
+/* Hide the horizontal scrollbar on each Row (keeps the 2D scroll clean). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Nudging arrow that hints a row has more pages to the side. */
+@keyframes nudge-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(0.4rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hint-arrow {
+    animation: nudge-x 1.4s ease-in-out infinite;
+  }
+}
