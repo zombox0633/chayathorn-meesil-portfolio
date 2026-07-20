@@ -59,7 +59,7 @@ export function Experience() {
       <Panel>
         <SectionLabel section="experience" page={EXPERIENCE.length + 2} title="Next" />
         <p className="max-w-2xl text-4xl tracking-tight text-foreground sm:text-6xl">
-          …and the next chapter is yours to write.
+          And the next chapter is yours to write.
         </p>
         <p className="text-lg text-muted-foreground">See you in the future →</p>
       </Panel>
