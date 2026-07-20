@@ -1,69 +1,68 @@
 "use client";
 
-import { SECTIONS } from "@/constraints/index";
-import { Panel, SectionLabel } from "./grid";
+import { SECTIONS, getSection } from "@/constraints/index";
+import { Panel, SectionLabel, goToPage } from "./grid";
 
-const MAX_COLS = Math.max(...SECTIONS.map((s) => s.cols));
-
-// Jump to an exact cell. The panel is the Row's Nth child, so one scrollIntoView
-// moves both axes at once (block = vertical row, inline = horizontal page).
-function goTo(row: number, col: number) {
-  const el = document.querySelector<HTMLElement>(`[data-row="${row}"]`);
-  el?.children[col]?.scrollIntoView({ behavior: "smooth", block: "start", inline: "start" });
-}
-
+// A literal map of the grid: one bordered row per section, its pages dividing
+// the row's full width equally. Every cell is a link into the grid itself —
+// the name cell (and a single-page row's one big cell) lands on the overview.
 export function Sitemap() {
   return (
-    <Panel className="justify-center gap-6 py-16">
-      <SectionLabel index="01" title="Index" />
-      <p className="text-sm text-muted-foreground">
-        Section × page — tap any cell to jump there. Down scrolls rows, right scrolls pages.
+    <Panel className="gap-6 py-16">
+      <SectionLabel section="sitemap" />
+      <p className="max-w-2xl text-sm text-muted-foreground">
+        A map of this page. Tap any cell to jump straight to it — down moves between sections, right
+        moves through the pages of one.
       </p>
 
-      <div className="w-full max-w-3xl overflow-x-auto">
-        <table className="w-full border-collapse text-left">
-          <thead>
-            <tr className="text-xs tracking-widest text-muted-foreground uppercase">
-              <th className="py-2 pr-4 font-normal">Section</th>
-              {Array.from({ length: MAX_COLS }, (_, i) => (
-                <th key={i} className="px-1 py-2 text-center font-normal tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {SECTIONS.map((s, r) => (
-              <tr key={s.id} className="border-t border-border">
-                <th
-                  scope="row"
-                  className="flex items-center gap-2 py-2 pr-4 text-left text-base font-normal text-foreground"
-                >
-                  <span className="text-xs text-muted-foreground tabular-nums">
-                    {String(r).padStart(2, "0")}
-                  </span>
-                  <span>{s.label}</span>
-                </th>
-                {Array.from({ length: MAX_COLS }, (_, c) => (
-                  <td key={c} className="px-1 py-1 text-center">
-                    {c < s.cols ? (
-                      <button
-                        type="button"
-                        onClick={() => goTo(r, c)}
-                        aria-label={`${s.label}, page ${c + 1}`}
-                        className="size-8 border border-border text-xs text-muted-foreground tabular-nums transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
-                      >
-                        {c + 1}
-                      </button>
-                    ) : (
-                      <span className="block size-8" aria-hidden />
-                    )}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="w-full max-w-4xl overflow-x-auto">
+        <div className="min-w-160 border border-border">
+          {SECTIONS.map((s) => (
+            <div key={s.id} className="flex border-t border-border first:border-t-0">
+              <button
+                type="button"
+                onClick={() => goToPage(s.id, 1)}
+                className="flex w-36 shrink-0 items-center gap-2 border-r border-border px-4 py-3 text-left transition-colors hover:bg-foreground/5 sm:w-44"
+              >
+                <span className="text-xs text-muted-foreground tabular-nums">
+                  {getSection(s.id).no}
+                </span>
+                <span className="text-base text-foreground">{s.label}</span>
+              </button>
+
+              <div className="flex flex-1">
+                {s.pages.length === 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => goToPage(s.id, 1)}
+                    aria-label={s.label}
+                    className="flex-1 transition-colors hover:bg-foreground/5"
+                  />
+                ) : (
+                  s.pages.map((p, i) => (
+                    <button
+                      key={p.title}
+                      type="button"
+                      onClick={() => goToPage(s.id, i + 2)}
+                      aria-label={`${s.label}: ${p.title}`}
+                      title={p.sub ? `${p.title} — ${p.sub}` : p.title}
+                      className="group flex min-w-0 flex-1 flex-col justify-center border-l border-border px-3 py-3 text-left transition-colors first:border-l-0 hover:bg-foreground"
+                    >
+                      <span className="block truncate text-sm text-foreground group-hover:text-background">
+                        {p.title}
+                      </span>
+                      {p.sub && (
+                        <span className="block truncate text-xs text-muted-foreground group-hover:text-background/70">
+                          {p.sub}
+                        </span>
+                      )}
+                    </button>
+                  ))
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </Panel>
   );

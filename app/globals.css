@@ -147,6 +147,9 @@
   small {
     @apply text-sm;
   }
+  button {
+    @apply hover:cursor-pointer;
+  }
 }
 
 /* ponytail: vertical snap = one section per scroll; scroll-padding clears the fixed navbar.

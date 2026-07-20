@@ -1,21 +1,17 @@
 import { SKILLS } from "@/constraints/index";
-import { Panel, SectionLabel } from "./grid";
+import { Panel, SectionLabel, TagList } from "./grid";
 
 export function Skills() {
   return (
-    <Panel>
-      <SectionLabel index="03" title="Skills" />
-      <div className="grid gap-10 sm:grid-cols-3">
+    <Panel className="gap-8 py-20 sm:py-28">
+      <SectionLabel section="skills" />
+      <div className="flex flex-col gap-8">
         {SKILLS.map((g) => (
-          <div key={g.group}>
-            <h3 className="mb-4 text-sm tracking-widest text-muted-foreground uppercase">
+          <div key={g.group} className="flex flex-col gap-3 sm:flex-row sm:gap-12">
+            <h3 className="text-sm tracking-widest text-muted-foreground uppercase sm:w-48 sm:shrink-0 sm:pt-1.5">
               {g.group}
             </h3>
-            <ul className="space-y-2 text-xl text-foreground">
-              {g.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <TagList items={g.items} />
           </div>
         ))}
       </div>

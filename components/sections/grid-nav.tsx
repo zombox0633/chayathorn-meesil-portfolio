@@ -39,7 +39,7 @@ export function GridNav() {
     };
   }, [row]);
 
-  const cols = SECTIONS[row]?.cols ?? 1;
+  const cols = (SECTIONS[row]?.pages.length ?? 0) + 1;
 
   const goCol = (i: number) => {
     const el = document.querySelector<HTMLElement>(`[data-row="${row}"]`);

@@ -3,7 +3,7 @@ import { Panel, SectionLabel } from "./grid";
 export function Education() {
   return (
     <Panel>
-      <SectionLabel index="06" title="Education" />
+      <SectionLabel section="education" />
       <h3 className="max-w-2xl text-3xl tracking-tight text-foreground sm:text-5xl">
         Bachelor of Computer Engineering
       </h3>

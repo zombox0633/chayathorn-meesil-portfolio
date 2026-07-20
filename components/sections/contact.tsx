@@ -1,18 +1,19 @@
+import { CONTACT } from "@/constraints/index";
 import { Panel, SectionLabel } from "./grid";
 
 export function Contact() {
   return (
     <Panel>
-      <SectionLabel index="07" title="Contact" />
+      <SectionLabel section="contact" />
       <a
-        href="mailto:chayathorn.meesil@gmail.com"
+        href={`mailto:${CONTACT.email}`}
         className="text-4xl tracking-tight text-foreground underline-offset-8 hover:underline sm:text-7xl"
       >
-        chayathorn.meesil@gmail.com
+        {CONTACT.email}
       </a>
       <div className="flex gap-6 text-lg text-muted-foreground">
         <a
-          href="https://github.com/zombox0633"
+          href={CONTACT.github}
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-foreground"
@@ -20,16 +21,23 @@ export function Contact() {
           GitHub
         </a>
         <a
-          href="https://www.linkedin.com/in/chayathorn-meesil/"
+          href={CONTACT.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-foreground"
         >
           LinkedIn
         </a>
-        <a href="#" className="hover:text-foreground">
-          Resume
-        </a>
+        {CONTACT.resume && (
+          <a
+            href={CONTACT.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-foreground"
+          >
+            Resume
+          </a>
+        )}
       </div>
     </Panel>
   );

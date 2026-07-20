@@ -1,46 +1,63 @@
 import { EXPERIENCE } from "@/constraints/index";
-import { Panel, SectionLabel } from "./grid";
+import { PageLink, Panel, SectionLabel, TagList } from "./grid";
 
-const PAGE = "04";
 // Row: overview (col 1) → one page per role → a closing "future" page.
 export function Experience() {
   return (
     <>
       <Panel>
-        <SectionLabel index={PAGE} title="Experience" />
-        <div className="max-w-3xl divide-y divide-border">
-          {EXPERIENCE.map((e) => (
-            <div
+        <SectionLabel section="experience" page={1} />
+        <div className="max-w-4xl divide-y divide-border">
+          {EXPERIENCE.map((e, i) => (
+            <PageLink
               key={e.role}
-              className="flex flex-col gap-1 py-6 sm:flex-row sm:items-baseline sm:justify-between"
+              section="experience"
+              page={i + 2}
+              className="flex flex-col gap-1 py-6 hover:cursor-pointer sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
             >
               <div>
                 <h3 className="text-2xl text-foreground">{e.role}</h3>
                 <p className="text-muted-foreground">{e.company}</p>
               </div>
-              <span className="text-sm text-muted-foreground tabular-nums">{e.period}</span>
-            </div>
+              <div className="text-sm text-muted-foreground sm:text-right">
+                <p className="tabular-nums">{e.period}</p>
+                <p>{e.location}</p>
+              </div>
+            </PageLink>
           ))}
         </div>
         <p className="flex items-center gap-3 text-sm tracking-widest text-muted-foreground uppercase">
-          Scroll for details
+          Tap a role, or scroll
           <span className="hint-arrow inline-block text-lg">→</span>
         </p>
       </Panel>
 
-      {EXPERIENCE.map((e) => (
-        <Panel key={e.role}>
-          <SectionLabel index={`${PAGE} / 0${EXPERIENCE.indexOf(e) + 1}`} title={e.company} />
-          <h3 className="max-w-2xl text-4xl tracking-tight text-foreground sm:text-6xl">
-            {e.role}
-          </h3>
-          <p className="text-lg text-muted-foreground">{e.period}</p>
-          <p className="max-w-xl text-lg text-muted-foreground">{e.summary}</p>
+      {/* Meta on the left, what-I-did on the right — the single column left the
+          right half of a desktop viewport empty. */}
+      {EXPERIENCE.map((e, i) => (
+        <Panel key={e.role} className="gap-8 py-20 sm:py-28">
+          <SectionLabel section="experience" page={i + 2} title={e.company} />
+          <div className="grid gap-8 sm:grid-cols-[1fr_1.6fr] sm:gap-16">
+            <div className="flex flex-col gap-2">
+              <h3 className="text-3xl tracking-tight text-foreground sm:text-4xl">{e.role}</h3>
+              <p className="text-muted-foreground tabular-nums">{e.period}</p>
+              <p className="text-sm text-muted-foreground">{e.location}</p>
+            </div>
+            <ul className="flex flex-col gap-3 text-base text-muted-foreground">
+              {e.summary.map((line) => (
+                <li key={line} className="flex gap-4">
+                  <span aria-hidden className="mt-3 h-px w-4 shrink-0 bg-border" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <TagList items={e.stack} />
         </Panel>
       ))}
 
       <Panel>
-        <SectionLabel index={`${PAGE} / 0${EXPERIENCE.length + 1}`} title="Next" />
+        <SectionLabel section="experience" page={EXPERIENCE.length + 2} title="Next" />
         <p className="max-w-2xl text-4xl tracking-tight text-foreground sm:text-6xl">
           …and the next chapter is yours to write.
         </p>
