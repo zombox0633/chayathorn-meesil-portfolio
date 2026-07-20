@@ -20,9 +20,6 @@ export function Projects() {
                 <h3 className="text-2xl text-foreground">{p.name}</h3>
                 <p className="text-muted-foreground">{p.tagline}</p>
               </div>
-              <p className="text-sm text-muted-foreground sm:text-right">
-                {p.stack.slice(0, 4).join(" · ")}
-              </p>
             </PageLink>
           ))}
         </div>
@@ -35,7 +32,7 @@ export function Projects() {
       {/* No `title` on the label — the name already carries the panel as a heading,
           printing it twice read as a mistake. */}
       {PROJECTS.map((p, i) => (
-        <Panel key={p.name} className="gap-8 py-20 sm:py-28">
+        <Panel key={p.name} className="gap-8 py-16 sm:py-28">
           <SectionLabel section="projects" page={i + 2} />
           <div className="grid gap-6 sm:grid-cols-[1fr_1.6fr] sm:gap-16">
             <div className="flex flex-col gap-2">

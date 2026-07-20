@@ -35,7 +35,7 @@ export function Experience() {
       {/* Meta on the left, what-I-did on the right — the single column left the
           right half of a desktop viewport empty. */}
       {EXPERIENCE.map((e, i) => (
-        <Panel key={e.role} className="gap-8 py-20 sm:py-28">
+        <Panel key={e.role} className="gap-8 py-20 sm:py-16">
           <SectionLabel section="experience" page={i + 2} title={e.company} />
           <div className="grid gap-8 sm:grid-cols-[1fr_1.6fr] sm:gap-16">
             <div className="flex flex-col gap-2">

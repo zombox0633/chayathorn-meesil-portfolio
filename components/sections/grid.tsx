@@ -93,7 +93,7 @@ export function Panel({ children, className }: { children: ReactNode; className?
   return (
     <section
       className={cn(
-        "flex h-dvh w-full shrink-0 snap-start flex-col justify-center-safe gap-12 overflow-y-auto px-10 py-28 sm:px-16",
+        "flex h-dvh w-full shrink-0 snap-start flex-col justify-center-safe gap-12 overflow-y-auto px-10 py-16 sm:px-16",
         className,
       )}
     >

@@ -7,7 +7,7 @@ export function Contact() {
       <SectionLabel section="contact" />
       <a
         href={`mailto:${CONTACT.email}`}
-        className="text-4xl tracking-tight text-foreground underline-offset-8 hover:underline sm:text-7xl"
+        className="text-2xl tracking-tight text-foreground underline-offset-8 hover:underline sm:text-4xl lg:text-7xl"
       >
         {CONTACT.email}
       </a>

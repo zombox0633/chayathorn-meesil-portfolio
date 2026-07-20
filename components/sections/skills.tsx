@@ -3,7 +3,7 @@ import { Panel, SectionLabel, TagList } from "./grid";
 
 export function Skills() {
   return (
-    <Panel className="gap-8 py-20 sm:py-28">
+    <Panel className="gap-8 py-16 sm:py-28">
       <SectionLabel section="skills" />
       <div className="flex flex-col gap-8">
         {SKILLS.map((g) => (
