@@ -1,8 +1,7 @@
-import { ABOUT } from "@/constraints/index";
-import { Panel, SectionLabel } from "./grid";
+import { ABOUT, EXPERIENCE } from "@/constraints/index";
+import { Cell, CellGrid, Panel, SectionLabel } from "./grid";
 
-// First paragraph is the lead — set large and in full contrast; the rest drop to
-// muted body size. Same words as before, but they stop reading as one grey block.
+const [current] = EXPERIENCE;
 const [lead, ...body] = ABOUT.paragraphs;
 
 export function About() {
@@ -14,14 +13,23 @@ export function About() {
         {ABOUT.headline}
       </p>
 
-      <div className="grid gap-8">
-        <p className="max-w-2xl text-xl leading-relaxed text-foreground sm:text-2xl">{lead}</p>
-        <div className="flex max-w-2xl flex-col gap-4 text-base text-muted-foreground sm:text-lg lg:pt-2">
+      <CellGrid className="max-w-5xl lg:grid-cols-[1.6fr_1fr]">
+        <Cell className="gap-4 lg:row-span-2">
+          <p className="text-lg leading-relaxed text-foreground">{lead}</p>
           {body.map((p) => (
-            <p key={p}>{p}</p>
+            <p key={p} className="text-base text-muted-foreground">
+              {p}
+            </p>
           ))}
-        </div>
-      </div>
+        </Cell>
+        <Cell label="Currently">
+          <p className="text-foreground">{current.role}</p>
+          <p className="text-sm text-muted-foreground">{current.company}</p>
+        </Cell>
+        <Cell label="Based in">
+          <p className="text-foreground">{current.location}</p>
+        </Cell>
+      </CellGrid>
     </Panel>
   );
 }

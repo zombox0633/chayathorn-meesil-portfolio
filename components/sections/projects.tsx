@@ -1,8 +1,7 @@
 import { CONTACT, PROJECTS } from "@/constraints/index";
-import { PageLink, Panel, SectionLabel, TagList } from "./grid";
+import { Cell, CellGrid, PageLink, Panel, SectionLabel, TagList } from "./grid";
 
-// Row: overview list (col 1, same layout as Experience) → one page per project
-// → a "coming soon" page.
+// Row: overview list (col 1) → one page per project → a GitHub closing page.
 export function Projects() {
   return (
     <>
@@ -16,9 +15,11 @@ export function Projects() {
               page={i + 2}
               className="flex flex-col gap-1 py-6 hover:cursor-pointer sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
             >
-              <div>
-                <h3 className="text-2xl text-foreground">{p.name}</h3>
-                <p className="text-muted-foreground">{p.tagline}</p>
+              <div className="flex items-baseline gap-3">
+                <div>
+                  <h3 className="text-2xl text-foreground">{p.name}</h3>
+                  <p className="text-muted-foreground">{p.tagline}</p>
+                </div>
               </div>
             </PageLink>
           ))}
@@ -29,20 +30,29 @@ export function Projects() {
         </p>
       </Panel>
 
-      {/* No `title` on the label — the name already carries the panel as a heading,
-          printing it twice read as a mistake. */}
       {PROJECTS.map((p, i) => (
-        <Panel key={p.name} className="gap-8 py-16 sm:py-28">
+        <Panel key={p.name} className="gap-6 py-16 sm:py-28">
           <SectionLabel section="projects" page={i + 2} />
-          <div className="grid gap-6 sm:grid-cols-[1fr_1.6fr] sm:gap-16">
-            <div className="flex flex-col gap-2">
-              <h3 className="text-4xl tracking-tight text-foreground sm:text-5xl">{p.name}</h3>
-              <p className="text-muted-foreground">{p.tagline}</p>
+          <CellGrid className="max-w-5xl sm:grid-cols-2">
+            <div
+              style={{ backgroundColor: p.accent }}
+              className="flex flex-col gap-1 p-6 sm:col-span-2 sm:p-10"
+            >
+              <h3 className="text-3xl tracking-tight text-white sm:text-5xl lg:text-6xl">
+                {p.name}
+              </h3>
+              <p className="font-bold text-white">{p.tagline}</p>
             </div>
-            <div className="flex flex-col gap-6">
+
+            <Cell label="About" className="sm:col-span-2">
               <p className="text-base text-muted-foreground sm:text-lg">{p.desc}</p>
-              {p.links && (
-                <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm tracking-widest uppercase">
+            </Cell>
+            <Cell label="Stack" className={p.links ? undefined : "sm:col-span-2"}>
+              <TagList items={p.stack} />
+            </Cell>
+            {p.links && (
+              <Cell label="Links">
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm tracking-widest uppercase">
                   {Object.entries(p.links).map(([label, href]) => (
                     <a
                       key={label}
@@ -51,14 +61,13 @@ export function Projects() {
                       rel="noopener noreferrer"
                       className="text-foreground underline-offset-8 hover:underline"
                     >
-                      {label} →
+                      {label}
                     </a>
                   ))}
                 </div>
-              )}
-            </div>
-          </div>
-          <TagList items={p.stack} />
+              </Cell>
+            )}
+          </CellGrid>
         </Panel>
       ))}
 

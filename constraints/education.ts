@@ -1,9 +1,7 @@
 export type Study = {
   degree: string;
   university: string;
-  /** Date range only — "2016 – 2021". */
   period: string;
-  /** "Pathum Thani, Thailand". */
   location: string;
 };
 

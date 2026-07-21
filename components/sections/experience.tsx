@@ -1,5 +1,5 @@
 import { EXPERIENCE } from "@/constraints/index";
-import { PageLink, Panel, SectionLabel, TagList } from "./grid";
+import { Cell, CellGrid, PageLink, Panel, SectionLabel, TagList } from "./grid";
 
 // Row: overview (col 1) → one page per role → a closing "future" page.
 export function Experience() {
@@ -32,27 +32,41 @@ export function Experience() {
         </p>
       </Panel>
 
-      {/* Meta on the left, what-I-did on the right — the single column left the
-          right half of a desktop viewport empty. */}
+      {/* A card, like the project pages, but split the other way: those are
+          horizontal bands under a colour poster, this is a record — the facts
+          stacked down a narrow left column with the highlights spanning them.
+          Cells are placed explicitly so the DOM still reads role → period →
+          location → highlights rather than following the visual columns. */}
       {EXPERIENCE.map((e, i) => (
-        <Panel key={e.role} className="gap-8 py-20 sm:py-16">
+        <Panel key={e.role} className="gap-6 py-16 sm:py-28">
           <SectionLabel section="experience" page={i + 2} title={e.company} />
-          <div className="grid gap-8 sm:grid-cols-[1fr_1.6fr] sm:gap-16">
-            <div className="flex flex-col gap-2">
-              <h3 className="text-3xl tracking-tight text-foreground sm:text-4xl">{e.role}</h3>
-              <p className="text-muted-foreground tabular-nums">{e.period}</p>
-              <p className="text-sm text-muted-foreground">{e.location}</p>
-            </div>
-            <ul className="flex flex-col gap-3 text-base text-muted-foreground">
-              {e.summary.map((line) => (
-                <li key={line} className="flex gap-4">
-                  <span aria-hidden className="mt-3 h-px w-4 shrink-0 bg-border" />
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <TagList items={e.stack} />
+          <CellGrid className="max-w-5xl sm:grid-cols-[1fr_1.8fr]">
+            <Cell label="Role">
+              <h3 className="text-2xl tracking-tight text-foreground sm:text-3xl">{e.role}</h3>
+              <p className="text-muted-foreground">{e.company}</p>
+            </Cell>
+            <Cell label="Period">
+              <p className="text-foreground tabular-nums">{e.period}</p>
+            </Cell>
+            <Cell label="Location">
+              <p className="text-foreground">{e.location}</p>
+            </Cell>
+
+            <Cell label="Highlights" className="sm:col-start-2 sm:row-span-3 sm:row-start-1">
+              <ul className="flex flex-col gap-3 text-base text-muted-foreground">
+                {e.summary.map((line) => (
+                  <li key={line} className="flex gap-4">
+                    <span aria-hidden className="mt-3 h-px w-4 shrink-0 bg-grid-line" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </Cell>
+
+            <Cell label="Stack" className="sm:col-span-2">
+              <TagList items={e.stack} />
+            </Cell>
+          </CellGrid>
         </Panel>
       ))}
 

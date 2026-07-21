@@ -1,10 +1,18 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 
 const subscribe = () => () => {};
+
+function Contrast({ half }: { half: boolean }) {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden className="size-4">
+      <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      {half && <path d="M8 1a7 7 0 0 1 0 14Z" fill="currentColor" />}
+    </svg>
+  );
+}
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -18,19 +26,19 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <button className="flex size-10 items-center justify-center" disabled>
-        <Sun className="size-5" />
-      </button>
+      <span className="flex size-full items-center justify-center px-4 text-foreground/60">
+        <Contrast half={false} />
+      </span>
     );
   }
 
   return (
     <button
-      className="flex size-10 items-center justify-center text-foreground/60 transition-colors hover:bg-foreground/5 hover:text-foreground"
+      className="flex size-full items-center justify-center px-4 text-foreground/60 transition-colors hover:bg-foreground/5 hover:text-foreground"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label="Toggle theme"
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
     >
-      {isDark ? <Moon className="size-5" /> : <Sun className="size-5" />}
+      <Contrast half={isDark} />
     </button>
   );
 }

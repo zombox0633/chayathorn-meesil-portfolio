@@ -1,5 +1,4 @@
 export type About = {
-  /** The one-line statement, set large. */
   headline: string;
   paragraphs: readonly string[];
 };

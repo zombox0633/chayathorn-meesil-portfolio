@@ -4,18 +4,12 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { SECTIONS, getSection, pad, type SectionId } from "@/constraints/index";
 import { cn } from "@/lib/utils";
 
-/**
- * Scroll to an exact cell — one scrollIntoView moves both axes (block = the
- * vertical row, inline = the horizontal page). `page` is the printed number, so
- * callers pass the same value they hand to SectionLabel and the two can't drift.
- */
 export function goToPage(section: SectionId, page: number) {
   const row = SECTIONS.findIndex((s) => s.id === section);
   const el = document.querySelector<HTMLElement>(`[data-row="${row}"]`);
   el?.children[page - 1]?.scrollIntoView({ behavior: "smooth", block: "start", inline: "start" });
 }
 
-/** A row in an overview list that jumps to that item's own page. */
 export function PageLink({
   section,
   page,
@@ -41,11 +35,6 @@ export function PageLink({
   );
 }
 
-/**
- * One horizontal row of the grid. Vertical-snaps as a whole (child of the page's
- * y-scroller); its cells snap horizontally. Resets to column 1 whenever it scrolls
- * out of view — the "col 1 = spine" rule, so scrolling down always lands on col 1.
- */
 export function Row({
   id,
   index,
@@ -84,11 +73,6 @@ export function Row({
   );
 }
 
-/**
- * One full-viewport cell inside a Row. Content is centred, but a panel that
- * outgrows the viewport (long role, small phone) falls back to top-aligned and
- * scrolls instead of clipping — `justify-center-safe` is what switches it over.
- */
 export function Panel({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <section
@@ -123,6 +107,39 @@ export function SectionLabel({
       <span className="tabular-nums">{page === undefined ? no : `${no} / ${pad(page)}`}</span>
       <span className="h-px w-12 bg-border" />
       <span className="tracking-widest uppercase">{title ?? label}</span>
+    </div>
+  );
+}
+
+/**
+ * Ruled cell grid — the Index table's language, reused by the main sections.
+ * The 1px lines are the grid's own gap showing through, so they stay correct
+ * however many cells there are and however the columns collapse.
+ */
+export function CellGrid({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("grid gap-px border border-grid-line bg-grid-line", className)}>
+      {children}
+    </div>
+  );
+}
+
+/** One cell. `label` prints the small uppercase caption above the content. */
+export function Cell({
+  label,
+  children,
+  className,
+}: {
+  label?: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex flex-col gap-2 bg-background p-5 sm:p-6", className)}>
+      {label && (
+        <span className="text-xs tracking-widest text-muted-foreground uppercase">{label}</span>
+      )}
+      {children}
     </div>
   );
 }

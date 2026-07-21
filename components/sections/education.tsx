@@ -1,23 +1,27 @@
 import { EDUCATION } from "@/constraints/index";
-import { Panel, SectionLabel } from "./grid";
+import { Cell, CellGrid, Panel, SectionLabel } from "./grid";
 
-// Degree left, institution and dates right — mirrors the Experience detail pages
-// so the two credentials sections read the same way.
 export function Education() {
   return (
     <Panel className="gap-8 py-16 sm:py-28">
       <SectionLabel section="education" />
-      <div className="flex flex-col divide-y divide-border border-t border-b border-border">
+      <div className="flex max-w-5xl flex-col gap-10">
         {EDUCATION.map((e) => (
-          <div key={e.degree} className="grid gap-4 py-8 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-            <h3 className="text-2xl tracking-tight text-foreground sm:text-3xl lg:text-5xl">
+          <div key={e.degree} className="flex flex-col gap-6">
+            <h3 className="max-w-4xl text-2xl tracking-tight text-foreground sm:text-3xl lg:text-5xl">
               {e.degree}
             </h3>
-            <div className="flex flex-col gap-2 lg:pt-2">
-              <p className="text-lg text-foreground">{e.university}</p>
-              <p className="text-muted-foreground tabular-nums">{e.period}</p>
-              <p className="text-sm text-muted-foreground">{e.location}</p>
-            </div>
+            <CellGrid className="sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+              <Cell label="Institution">
+                <p className="text-foreground">{e.university}</p>
+              </Cell>
+              <Cell label="Years">
+                <p className="text-foreground tabular-nums">{e.period}</p>
+              </Cell>
+              <Cell label="Location">
+                <p className="text-foreground">{e.location}</p>
+              </Cell>
+            </CellGrid>
           </div>
         ))}
       </div>

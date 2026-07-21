@@ -19,6 +19,7 @@ export const EXPERIENCE = [
       "Tailwind CSS",
       "Shadcn",
       "NestJS",
+      "Prisma",
       "PostgreSQL",
       "Docker",
       "SAP Integration",

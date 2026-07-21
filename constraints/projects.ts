@@ -1,6 +1,7 @@
 export type Project = {
   name: string;
   tagline: string;
+  accent: string;
   desc: string;
   stack: readonly string[];
   links?: Readonly<Partial<Record<"site" | "frontend" | "backend", string>>>;
@@ -10,6 +11,7 @@ export const PROJECTS = [
   {
     name: "SHINING",
     tagline: "E-commerce website",
+    accent: "#e52123",
     desc: "An online clothing store — shoppers pick a size and colour per item, stock is tracked separately for every variant, and checkout runs through Stripe.",
     stack: ["TypeScript", "React.js", "Tailwind CSS", "Zustand", "Express.js", "MongoDB"],
     links: {
@@ -21,6 +23,7 @@ export const PROJECTS = [
   {
     name: "GLOBAL TIMES",
     tagline: "World clock & weather app",
+    accent: "#00482e",
     desc: "Shows the current time by timezone for places around the world, alongside local weather detail pulled from the OpenWeatherMap API.",
     stack: [
       "TypeScript",
@@ -40,6 +43,7 @@ export const PROJECTS = [
   {
     name: "NEAREST BTS",
     tagline: "Geolocation API",
+    accent: "#3502ff",
     desc: "An API that takes a user's latitude and longitude, works out which BTS Skytrain station is nearest, and returns the distance and travel time to reach it.",
     stack: ["Golang", "Fiber", "MongoDB"],
     links: {

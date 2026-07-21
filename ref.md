@@ -15,8 +15,6 @@ https://www.awwwards.com/sites/https-www-dn-co-in
 https://www.awwwards.com/sites/hhart-studio
 https://www.awwwards.com/sites/clique
 
-https://www.awwwards.com/sites/cluebinders
-
 card
 https://www.awwwards.com/sites/https-www-withradiance-com
 https://dribbble.com/shots/27163526-Forward-Webflow-x-GSAP-Portfolio-Template-by-Waveshape
