@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { Navbar } from "@/components/navbar";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -16,7 +11,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Chayathorn Meesil Portfolio",
-  description: "",
+  description:
+    "Full Stack Developer specializing in TypeScript across frontend and backend, working with Next.js, SvelteKit, and NestJs. Based in Bangkok, Thailand.",
 };
 
 export default function RootLayout({
@@ -33,8 +29,16 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:border focus:border-grid-line focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:text-foreground"
+          >
+            Skip to content
+          </a>
           <Navbar />
-          {children}
+          <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+            {children}
+          </main>
         </ThemeProvider>
       </body>
     </html>

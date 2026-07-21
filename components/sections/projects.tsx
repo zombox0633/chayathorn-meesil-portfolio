@@ -21,6 +21,10 @@ export function Projects() {
                   <p className="text-muted-foreground">{p.tagline}</p>
                 </div>
               </div>
+              <span className="flex shrink-0 items-center gap-2 text-xs tracking-widest text-muted-foreground uppercase transition-colors group-hover:text-foreground">
+                View details
+                <span aria-hidden>→</span>
+              </span>
             </PageLink>
           ))}
         </div>
@@ -59,7 +63,7 @@ export function Projects() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-foreground underline-offset-8 hover:underline"
+                      className="inline-flex items-center py-1 text-foreground underline-offset-8 hover:underline"
                     >
                       {label}
                     </a>

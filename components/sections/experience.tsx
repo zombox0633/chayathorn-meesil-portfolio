@@ -19,10 +19,10 @@ export function Experience() {
                 <h3 className="text-2xl text-foreground">{e.role}</h3>
                 <p className="text-muted-foreground">{e.company}</p>
               </div>
-              <div className="text-sm text-muted-foreground sm:text-right">
-                <p className="tabular-nums">{e.period}</p>
-                <p>{e.location}</p>
-              </div>
+              <span className="flex shrink-0 items-center gap-2 text-xs tracking-widest text-muted-foreground uppercase transition-colors group-hover:text-foreground">
+                View details
+                <span aria-hidden>→</span>
+              </span>
             </PageLink>
           ))}
         </div>
@@ -32,11 +32,6 @@ export function Experience() {
         </p>
       </Panel>
 
-      {/* A card, like the project pages, but split the other way: those are
-          horizontal bands under a colour poster, this is a record — the facts
-          stacked down a narrow left column with the highlights spanning them.
-          Cells are placed explicitly so the DOM still reads role → period →
-          location → highlights rather than following the visual columns. */}
       {EXPERIENCE.map((e, i) => (
         <Panel key={e.role} className="gap-6 py-16 sm:py-28">
           <SectionLabel section="experience" page={i + 2} title={e.company} />
@@ -70,8 +65,6 @@ export function Experience() {
         </Panel>
       ))}
 
-      {/* Was a dead end — a sign-off with nowhere to go. Now it hands the reader
-          on to Contact, which is the one thing this page actually wants of them. */}
       <Panel className="gap-6">
         <SectionLabel section="experience" page={EXPERIENCE.length + 2} title="Next" />
         <p className="max-w-3xl text-3xl tracking-tight text-foreground sm:text-4xl lg:text-6xl">

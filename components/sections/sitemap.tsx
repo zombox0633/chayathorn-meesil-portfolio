@@ -36,12 +36,10 @@ export function Sitemap() {
                   names only; the pages are still reached by the overview lists. */}
               <div className="hidden min-w-0 flex-1 sm:flex">
                 {s.pages.length === 0 ? (
-                  <button
-                    type="button"
-                    onClick={() => goToPage(s.id, 1)}
-                    aria-label={s.label}
-                    className="flex-1 transition-colors hover:bg-foreground/5"
-                  />
+                  // Plain div, not a button: the section-name cell beside it already
+                  // goes to the same page, and a second control here gave every
+                  // single-page row two identical tab stops and two announcements.
+                  <div aria-hidden className="flex-1" />
                 ) : (
                   s.pages.map((p, i) => (
                     <button

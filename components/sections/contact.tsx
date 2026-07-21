@@ -34,7 +34,7 @@ export function Contact() {
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-foreground underline-offset-4 hover:underline"
+                  className="inline-flex items-center py-1 text-foreground underline-offset-4 hover:underline"
                 >
                   {l.label}
                 </a>

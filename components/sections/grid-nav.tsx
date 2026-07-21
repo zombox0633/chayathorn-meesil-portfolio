@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { SECTIONS } from "@/constraints/index";
 import { cn } from "@/lib/utils";
+import { scrollBehavior } from "./grid";
 
 // Persistent minimap: vertical dots (sections) on the right, horizontal dots
 // (pages of the current row) at the bottom. The bottom dots are the affordance
@@ -43,33 +44,40 @@ export function GridNav() {
 
   const goCol = (i: number) => {
     const el = document.querySelector<HTMLElement>(`[data-row="${row}"]`);
-    el?.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+    el?.scrollTo({ left: i * el.clientWidth, behavior: scrollBehavior() });
   };
 
+  // The dots stay 10px and 8px; the hit area around them grows to the 24px
+  // WCAG 2.2 minimum. Gaps drop to 0 because the new padding supplies the
+  // spacing that gap-3 / gap-2 used to.
   return (
     <>
       <nav
         aria-label="Sections"
-        className="fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 sm:flex"
+        className="fixed top-1/2 right-2 z-40 hidden -translate-y-1/2 flex-col items-center sm:flex"
       >
         {SECTIONS.map((s, i) => (
           <a
             key={s.id}
             href={`#${s.id}`}
             aria-label={s.label}
-            aria-current={i === row}
-            className={cn(
-              "size-2.5 transition-colors",
-              i === row ? "bg-foreground" : "bg-foreground/25 hover:bg-foreground/60",
-            )}
-          />
+            aria-current={i === row ? "true" : undefined}
+            className="flex size-6 items-center justify-center"
+          >
+            <span
+              className={cn(
+                "size-2.5 transition-colors",
+                i === row ? "bg-foreground" : "bg-foreground/25 hover:bg-foreground/60",
+              )}
+            />
+          </a>
         ))}
       </nav>
 
       {cols > 1 && (
         <nav
           aria-label="Pages in this section"
-          className="fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2"
+          className="fixed bottom-3 left-1/2 z-40 flex -translate-x-1/2 items-center"
         >
           {Array.from({ length: cols }, (_, i) => (
             <button
@@ -77,12 +85,16 @@ export function GridNav() {
               type="button"
               onClick={() => goCol(i)}
               aria-label={`Page ${i + 1} of ${cols}`}
-              aria-current={i === col}
-              className={cn(
-                "h-2 transition-all",
-                i === col ? "w-6 bg-foreground" : "w-2 bg-foreground/25 hover:bg-foreground/60",
-              )}
-            />
+              aria-current={i === col ? "true" : undefined}
+              className="flex h-6 min-w-6 items-center justify-center px-1"
+            >
+              <span
+                className={cn(
+                  "h-2 transition-all",
+                  i === col ? "w-6 bg-foreground" : "w-2 bg-foreground/25 hover:bg-foreground/60",
+                )}
+              />
+            </button>
           ))}
         </nav>
       )}

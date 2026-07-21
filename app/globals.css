@@ -161,8 +161,18 @@
    mandatory = hard snap every scroll; switch to `y proximity` if tall panels feel trapped. */
 html {
   scroll-snap-type: y mandatory;
-  scroll-padding-top: 4rem;
-  scroll-behavior: smooth; /* smooth anchor jumps from the sitemap / nav dots */
+  /* Matches the 3rem navbar plus a little air. Not decoration: without it a
+     focused element scrolled to by keyboard lands underneath the fixed bar
+     (WCAG 2.4.11 Focus Not Obscured). */
+  scroll-padding-top: 3.5rem;
+}
+
+/* Guarded — an unguarded smooth scroll animates the full height of a 16-panel
+   page for people who asked the OS for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Hide the horizontal scrollbar on each Row (keeps the 2D scroll clean). */
