@@ -56,12 +56,20 @@ export function Experience() {
         </Panel>
       ))}
 
-      <Panel>
+      {/* Was a dead end — a sign-off with nowhere to go. Now it hands the reader
+          on to Contact, which is the one thing this page actually wants of them. */}
+      <Panel className="gap-6">
         <SectionLabel section="experience" page={EXPERIENCE.length + 2} title="Next" />
-        <p className="max-w-2xl text-4xl tracking-tight text-foreground sm:text-6xl">
-          And the next chapter is yours to write.
+        <p className="max-w-3xl text-3xl tracking-tight text-foreground sm:text-4xl lg:text-6xl">
+          See you in the future
         </p>
-        <p className="text-lg text-muted-foreground">See you in the future →</p>
+        <a
+          href="#contact"
+          className="group mt-2 flex items-center gap-3 text-sm tracking-widest text-foreground uppercase"
+        >
+          <span className="underline-offset-8 group-hover:underline">Get in touch</span>
+          <span className="hint-arrow inline-block text-lg">→</span>
+        </a>
       </Panel>
     </>
   );

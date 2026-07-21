@@ -2,7 +2,6 @@ https://dribbble.com/shots/16029021-Designing-a-Better-Portfolio
 
 optional
 https://www.awwwards.com/sites/gokagn-corporate-website
-https://www.awwwards.com/sites/product-designer-portfolio-2
 https://www.awwwards.com/sites/sebastian-morazzani
 
 https://www.awwwards.com/sites/time-to-meet-sam
@@ -21,6 +20,7 @@ https://www.awwwards.com/sites/cluebinders
 card
 https://www.awwwards.com/sites/https-www-withradiance-com
 https://dribbble.com/shots/27163526-Forward-Webflow-x-GSAP-Portfolio-Template-by-Waveshape
+https://www.awwwards.com/sites/product-designer-portfolio-2
 
 badge
 https://dribbble.com/shots/25516862-Planet-People-Studio-Badges
