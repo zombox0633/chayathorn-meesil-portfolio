@@ -29,7 +29,7 @@ export function Projects() {
           ))}
         </div>
         <p className="flex items-center gap-3 text-sm tracking-widest text-muted-foreground uppercase">
-          Tap a project, or scroll
+          Open a project, or scroll right
           <span className="hint-arrow inline-block text-lg">→</span>
         </p>
       </Panel>

@@ -12,4 +12,5 @@ export const CONTACT: Contact = {
   email: "chayathorn.meesil@gmail.com",
   github: "https://github.com/zombox0633",
   linkedin: "https://www.linkedin.com/in/chayathorn-meesil/",
+  resume: "/ChayathornMeesil_FullStackDeveloper.pdf",
 };

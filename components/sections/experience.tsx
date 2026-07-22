@@ -27,7 +27,7 @@ export function Experience() {
           ))}
         </div>
         <p className="flex items-center gap-3 text-sm tracking-widest text-muted-foreground uppercase">
-          Tap a role, or scroll
+          Open a role, or scroll right
           <span className="hint-arrow inline-block text-lg">→</span>
         </p>
       </Panel>

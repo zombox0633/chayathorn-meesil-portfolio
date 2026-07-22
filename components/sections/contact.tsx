@@ -1,12 +1,9 @@
-import { CONTACT, EXPERIENCE } from "@/constraints/index";
+import { CONTACT } from "@/constraints/index";
 import { Cell, CellGrid, Panel, SectionLabel } from "./grid";
-
-const [current] = EXPERIENCE;
 
 const ELSEWHERE = [
   { label: "GitHub", href: CONTACT.github },
   { label: "LinkedIn", href: CONTACT.linkedin },
-  ...(CONTACT.resume ? [{ label: "Resume", href: CONTACT.resume }] : []),
 ];
 
 export function Contact() {
@@ -42,8 +39,14 @@ export function Contact() {
             ))}
           </ul>
         </Cell>
-        <Cell label="Based in">
-          <p className="text-foreground">{current.location}</p>
+        <Cell label="Résumé">
+          <a
+            href={CONTACT.resume}
+            download
+            className="inline-flex items-center gap-2 py-1 text-foreground underline-offset-4 hover:underline"
+          >
+            Download
+          </a>
         </Cell>
       </CellGrid>
     </Panel>
