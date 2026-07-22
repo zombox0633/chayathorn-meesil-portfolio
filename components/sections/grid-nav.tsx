@@ -47,9 +47,43 @@ export function GridNav() {
     el?.scrollTo({ left: i * el.clientWidth, behavior: scrollBehavior() });
   };
 
-  // The dots stay 10px and 8px; the hit area around them grows to the 24px
-  // WCAG 2.2 minimum. Gaps drop to 0 because the new padding supplies the
-  // spacing that gap-3 / gap-2 used to.
+  // Arrow keys move through the grid: ↑/↓ between sections, ←/→ between the
+  // pages of the current row. Unhandled keys (edges, modifiers) fall through
+  // to the browser.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      if (!(e.target instanceof HTMLElement)) return;
+      const t = e.target;
+      if (t.closest("input, textarea, select, [contenteditable]")) return;
+      // A focused overflowing panel keeps native ↑/↓ so its content stays
+      // readable by keyboard — that focus exists for exactly this (see Panel).
+      const scrollsItself =
+        t !== document.body && t.tagName === "SECTION" && t.scrollHeight > t.clientHeight;
+
+      let target: HTMLElement | null | undefined;
+      if (e.key === "ArrowDown" && !scrollsItself) {
+        target = document.querySelector<HTMLElement>(`[data-row="${row + 1}"]`);
+      } else if (e.key === "ArrowUp" && !scrollsItself) {
+        target = document.querySelector<HTMLElement>(`[data-row="${row - 1}"]`);
+      } else if (e.key === "ArrowRight" && col < cols - 1) {
+        e.preventDefault();
+        goCol(col + 1);
+        return;
+      } else if (e.key === "ArrowLeft" && col > 0) {
+        e.preventDefault();
+        goCol(col - 1);
+        return;
+      }
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   return (
     <>
       <nav
@@ -60,13 +94,16 @@ export function GridNav() {
           <a
             key={s.id}
             href={`#${s.id}`}
-            aria-label={s.label}
+            aria-label={s.pages.length ? `${s.label} (${s.pages.length + 1} pages)` : s.label}
             aria-current={i === row ? "true" : undefined}
-            className="flex size-6 items-center justify-center"
+            className="flex h-6 min-w-6 items-center justify-center"
           >
+            {/* Wide bar = this row extends sideways — same vocabulary as the
+                active page bar in the bottom nav. */}
             <span
               className={cn(
-                "size-2.5 transition-colors",
+                "h-2.5 transition-colors",
+                s.pages.length ? "w-5" : "w-2.5",
                 i === row ? "bg-foreground" : "bg-foreground/25 hover:bg-foreground/60",
               )}
             />
