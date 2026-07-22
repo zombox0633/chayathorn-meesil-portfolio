@@ -33,7 +33,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    role: "Administrative Assistant",
+    role: "Administrative & Programmer",
     company: "Meesilp Service Limited Partnership",
     period: "April 2021 – December 2025",
     location: "Ayutthaya, Thailand",
