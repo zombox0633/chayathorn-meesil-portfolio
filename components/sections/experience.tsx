@@ -1,13 +1,15 @@
 import { EXPERIENCE } from "@/constraints/index";
 import { Cell, CellGrid, PageLink, PageNav, Panel, SectionLabel, TagList } from "./grid";
 
-// Row: overview (col 1) → one page per role → a closing "future" page.
 export function Experience() {
   return (
     <>
       <Panel>
-        <SectionLabel section="experience" page={1} />
-        <div className="max-w-4xl divide-y divide-border">
+        <div className="flex max-w-5xl items-center justify-between gap-4">
+          <SectionLabel section="experience" page={1} />
+          <PageNav section="experience" page={1} />
+        </div>
+        <div className="max-w-5xl divide-y divide-border">
           {EXPERIENCE.map((e, i) => (
             <PageLink
               key={e.role}
@@ -26,15 +28,17 @@ export function Experience() {
             </PageLink>
           ))}
         </div>
-        {/* <p className="text-sm tracking-widest text-muted-foreground uppercase">
+        <p className="text-sm tracking-widest text-muted-foreground uppercase">
           Open a role, scroll, or use the arrow keys
-        </p> */}
-        <PageNav section="experience" page={1} />
+        </p>
       </Panel>
 
       {EXPERIENCE.map((e, i) => (
         <Panel key={e.role} className="gap-6 py-16 sm:py-28">
-          <SectionLabel section="experience" page={i + 2} />
+          <div className="flex max-w-5xl items-center justify-between gap-4">
+            <SectionLabel section="experience" page={i + 2} />
+            <PageNav section="experience" page={i + 2} />
+          </div>
           <CellGrid className="max-w-5xl sm:grid-cols-[1fr_1.8fr]">
             <Cell label="Role">
               <h3 className="text-2xl tracking-tight text-foreground sm:text-3xl">{e.role}</h3>
@@ -62,7 +66,6 @@ export function Experience() {
               <TagList items={e.stack} />
             </Cell>
           </CellGrid>
-          <PageNav section="experience" page={i + 2} />
         </Panel>
       ))}
 
@@ -78,7 +81,6 @@ export function Experience() {
           <span className="underline-offset-8 group-hover:underline">Get in touch</span>
           <span className="hint-arrow inline-block text-lg">→</span>
         </a>
-        <PageNav section="experience" page={EXPERIENCE.length + 2} />
       </Panel>
     </>
   );

@@ -1,13 +1,16 @@
 import { CONTACT, PROJECTS } from "@/constraints/index";
-import { Cell, CellGrid, PageLink, Panel, SectionLabel, TagList } from "./grid";
+import { Cell, CellGrid, PageLink, PageNav, Panel, SectionLabel, TagList } from "./grid";
 
 // Row: overview list (col 1) → one page per project → a GitHub closing page.
 export function Projects() {
   return (
     <>
       <Panel>
-        <SectionLabel section="projects" page={1} />
-        <div className="max-w-4xl divide-y divide-border">
+        <div className="flex max-w-5xl items-center justify-between gap-4">
+          <SectionLabel section="projects" page={1} />
+          <PageNav section="projects" page={1} />
+        </div>
+        <div className="max-w-5xl divide-y divide-border">
           {PROJECTS.map((p, i) => (
             <PageLink
               key={p.name}
@@ -28,15 +31,17 @@ export function Projects() {
             </PageLink>
           ))}
         </div>
-        <p className="flex items-center gap-3 text-sm tracking-widest text-muted-foreground uppercase">
-          Open a project, or scroll right
-          <span className="hint-arrow inline-block text-lg">→</span>
+        <p className="text-sm tracking-widest text-muted-foreground uppercase">
+          Open a project, scroll, or use the arrow keys
         </p>
       </Panel>
 
       {PROJECTS.map((p, i) => (
         <Panel key={p.name} className="gap-6 py-16 sm:py-28">
-          <SectionLabel section="projects" page={i + 2} />
+          <div className="flex max-w-5xl items-center justify-between gap-4">
+            <SectionLabel section="projects" page={i + 2} />
+            <PageNav section="projects" page={i + 2} />
+          </div>
           <CellGrid className="max-w-5xl sm:grid-cols-2">
             <div
               style={{ backgroundColor: p.accent }}
@@ -76,7 +81,7 @@ export function Projects() {
       ))}
 
       <Panel>
-        <SectionLabel section="projects" page={PROJECTS.length + 2} title="More" />
+        <SectionLabel section="projects" page={PROJECTS.length + 2} />
         <p className="max-w-3xl text-4xl tracking-tight text-foreground sm:text-6xl">
           The rest is on GitHub.
         </p>

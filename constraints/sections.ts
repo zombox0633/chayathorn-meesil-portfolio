@@ -24,7 +24,7 @@ const pageRefs = (items: readonly PageRef[]) => items;
  * overview), so a row's total column count is `pages.length + 1`.
  */
 export const SECTIONS = [
-  { id: "hero", label: "Hero", pages: [] },
+  { id: "Main", label: "Main", pages: [] },
   { id: "sitemap", label: "Index", pages: [] },
   { id: "about", label: "About", pages: [] },
   { id: "skills", label: "Skills", pages: [] },

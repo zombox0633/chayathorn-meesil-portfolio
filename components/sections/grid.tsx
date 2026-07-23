@@ -123,29 +123,82 @@ export function SectionLabel({
   title,
 }: {
   section: SectionId;
-  /** Printed page number, starting at 01 for the overview — renders as "05 / 01". */
   page?: number;
-  /** Replaces the section label on per-item pages (a company or project name). */
   title?: string;
 }) {
   const { no, label } = getSection(section);
-  return (
-    <div className="flex items-center gap-4 text-sm text-muted-foreground">
+
+  const inner = (
+    <>
       <span className="tabular-nums">{page === undefined ? no : `${no} / ${pad(page)}`}</span>
       <span aria-hidden className="h-px w-12 bg-border" />
-      {/* The panel's heading. Every panel had jumped straight from the page h1 to
-          h3, leaving no h2 anywhere — this is the level that was missing. The
-          size/weight utilities undo the base-layer h2 styling. */}
-      <h2 className="text-sm font-normal tracking-widest uppercase">{title ?? label}</h2>
+    </>
+  );
+
+  if (page !== undefined && page > 1) {
+    return (
+      <div className="flex items-center gap-4 text-sm text-muted-foreground">
+        {inner}
+        <a
+          href={`#${section}`}
+          onClick={(e) => {
+            e.preventDefault();
+            goToPage(section, 1);
+          }}
+          className="group flex w-fit items-center gap-4 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <h2 className="text-sm font-normal tracking-widest uppercase underline-offset-4 group-hover:underline">
+            {title ?? label}
+          </h2>
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex items-center gap-4 text-sm text-muted-foreground">
+      {inner}
+      <h2 className="text-sm font-normal tracking-widest uppercase underline-offset-4 group-hover:underline">
+        {title ?? label}
+      </h2>
     </div>
   );
 }
 
-/**
- * Ruled cell grid — the Index table's language, reused by the main sections.
- * The 1px lines are the grid's own gap showing through, so they stay correct
- * however many cells there are and however the columns collapse.
- */
+export function PageNav({ section, page }: { section: SectionId; page: number }) {
+  const { pages } = getSection(section);
+  const last = pages.length + 1; // overview (01) + one column per page entry
+
+  return (
+    <div className="flex items-center gap-6 text-sm tracking-widest text-muted-foreground uppercase">
+      {page > 1 && (
+        <button
+          type="button"
+          onClick={() => goToPage(section, page - 1)}
+          aria-label="Previous page"
+          className="group flex items-center gap-2 transition-colors hover:text-foreground"
+        >
+          <span aria-hidden>←</span>
+          <span className="underline-offset-4 group-hover:underline">Prev</span>
+        </button>
+      )}
+      {page < last && (
+        <button
+          type="button"
+          onClick={() => goToPage(section, page + 1)}
+          aria-label="Next page"
+          className="group flex items-center gap-2 transition-colors hover:text-foreground"
+        >
+          <span className="underline-offset-4 group-hover:underline">Next</span>
+          <span aria-hidden className="hint-arrow inline-block text-lg">
+            →
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function CellGrid({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className={cn("grid gap-px border border-grid-line bg-grid-line", className)}>

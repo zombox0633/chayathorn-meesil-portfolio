@@ -1,4 +1,5 @@
 import { CONTACT } from "@/constraints/index";
+import { CopyButton } from "@/components/copy-button";
 import { Cell, CellGrid, Panel, SectionLabel } from "./grid";
 
 const ELSEWHERE = [
@@ -10,18 +11,20 @@ export function Contact() {
   return (
     <Panel className="gap-8 py-16 sm:py-28">
       <SectionLabel section="contact" />
-      <a
-        href={`mailto:${CONTACT.email}`}
-        className="max-w-5xl text-2xl tracking-tight text-foreground underline-offset-8 hover:underline sm:text-4xl lg:text-6xl"
-      >
-        {CONTACT.email}
-      </a>
+      <CopyButton
+        value={CONTACT.email}
+        label="email address"
+        className="max-w-5xl text-2xl tracking-tight sm:text-4xl lg:text-6xl"
+      />
 
       <CellGrid className="max-w-5xl lg:grid-cols-[1.6fr_1fr]">
-        <Cell className="flex items-center lg:row-span-2">
+        <Cell className="flex items-center lg:row-span-3">
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
             {CONTACT.blurb}
           </p>
+        </Cell>
+        <Cell label="Phone">
+          <CopyButton value={CONTACT.phone} label="phone number" />
         </Cell>
         <Cell label="Elsewhere">
           <ul className="flex flex-col gap-1">
@@ -39,7 +42,7 @@ export function Contact() {
             ))}
           </ul>
         </Cell>
-        <Cell label="Résumé">
+        <Cell label="Resume">
           <a
             href={CONTACT.resume}
             download
