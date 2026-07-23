@@ -3,6 +3,7 @@ import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { Navbar } from "@/components/navbar";
+import { Toaster } from "@/components/ui/toast";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -39,6 +40,7 @@ export default function RootLayout({
           <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
             {children}
           </main>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
