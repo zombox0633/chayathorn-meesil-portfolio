@@ -47,7 +47,7 @@ export function Projects() {
               style={{ backgroundColor: p.accent }}
               className="flex flex-col gap-1 p-6 sm:col-span-2 sm:p-10"
             >
-              <h3 className="text-3xl tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h3 className="text-3xl tracking-tight text-white uppercase sm:text-5xl lg:text-6xl">
                 {p.name}
               </h3>
               <p className="font-bold text-white">{p.tagline}</p>

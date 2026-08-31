@@ -40,9 +40,13 @@ export function Experience() {
             <PageNav section="experience" page={i + 2} />
           </div>
           <CellGrid className="max-w-5xl sm:grid-cols-[1fr_1.8fr]">
-            <Cell label="Role">
-              <h3 className="text-2xl tracking-tight text-foreground sm:text-3xl">{e.role}</h3>
-              <p className="text-muted-foreground">{e.company}</p>
+            <Cell
+              label="Role"
+              className="[&>span:first-child]:text-white/70"
+              style={{ backgroundColor: e.accent }}
+            >
+              <h3 className="text-2xl tracking-tight text-white sm:text-3xl">{e.role}</h3>
+              <p className="text-white/80">{e.company}</p>
             </Cell>
             <Cell label="Period">
               <p className="text-foreground tabular-nums">{e.period}</p>

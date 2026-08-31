@@ -6,6 +6,12 @@ import eslintConfigPrettier from "eslint-config-prettier/flat";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    files: ["tests/**/*.cjs"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
   // Must be last so it disables any formatting rules that conflict with Prettier.
   eslintConfigPrettier,
   // Override default ignores of eslint-config-next.

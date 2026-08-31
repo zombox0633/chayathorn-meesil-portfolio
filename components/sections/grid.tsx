@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { SECTIONS, getSection, pad, type SectionId } from "@/constraints/index";
 import { cn } from "@/lib/utils";
 
@@ -130,7 +130,7 @@ export function SectionLabel({
 
   const inner = (
     <>
-      <span className="tabular-nums">{page === undefined ? no : `${no} / ${pad(page)}`}</span>
+      <span className="tabular-nums">{page === undefined ? no : `${pad(page)} / ${no}`}</span>
       <span aria-hidden className="h-px w-12 bg-border" />
     </>
   );
@@ -212,13 +212,15 @@ export function Cell({
   label,
   children,
   className,
+  style,
 }: {
   label?: string;
   children: ReactNode;
   className?: string;
+  style?: CSSProperties;
 }) {
   return (
-    <div className={cn("flex flex-col gap-2 bg-background p-5 sm:p-6", className)}>
+    <div className={cn("flex flex-col gap-2 bg-background p-5 sm:p-6", className)} style={style}>
       {label && (
         <span className="text-xs tracking-widest text-muted-foreground uppercase">{label}</span>
       )}

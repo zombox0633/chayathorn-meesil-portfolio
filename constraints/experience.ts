@@ -1,6 +1,7 @@
 export type Job = {
   role: string;
   company: string;
+  accent: string;
   period: string;
   location: string;
   stack: readonly string[];
@@ -11,18 +12,20 @@ export const EXPERIENCE = [
   {
     role: "Full Stack Developer",
     company: "TV Direct",
+    accent: "#b91c1c",
     period: "December 2025 – Present",
     location: "Bangkok, Thailand",
     stack: [
       "TypeScript",
       "SvelteKit",
       "Tailwind CSS",
-      "Shadcn",
       "NestJS",
       "Prisma",
-      "PostgreSQL",
       "Node.js",
+      "Golang",
+      "Gin",
       "Docker",
+      "PostgreSQL",
       "SAP Integration",
     ],
     summary: [
@@ -33,12 +36,12 @@ export const EXPERIENCE = [
     ],
   },
   {
-    role: "Administrative & Programmer",
+    role: "Programmer",
     company: "Meesilp Service Limited Partnership",
-    period: "April 2021 – December 2025",
+    accent: "#047857",
+    period: "August 2024 – December 2025",
     location: "Ayutthaya, Thailand",
     stack: [
-      "Excel",
       "TypeScript",
       "React.js",
       "Tailwind CSS",
@@ -49,15 +52,14 @@ export const EXPERIENCE = [
       "Docker",
     ],
     summary: [
-      "Built an internal web application for sales tracking and stock management",
-      "Managed inventory and purchasing for fuel stations and automotive parts.",
-      "Recorded and organized customer purchase history in Excel for monthly billing and financial tracking.",
-      "Handled rental property accounting, from issuing invoices to processing tenant payments.",
+      "Developed an internal point-of-sale (POS) system covering purchase orders, product and inventory management, sales transactions, and customer reports.",
+      "Designed and implemented the user interface, APIs, and database schema, then containerized and deployed the application.",
     ],
   },
   {
     role: "Intern Back End Developer",
     company: "Team Precision Public Company Limited",
+    accent: "#1d4ed8",
     period: "July 2019 – October 2019",
     location: "Pathum Thani, Thailand",
     stack: ["C#", "Python", "K2 Workflow"],
