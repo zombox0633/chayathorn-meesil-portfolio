@@ -30,7 +30,7 @@ export const PROJECTS = [
     },
   },
   {
-    name: "SHINING",
+    name: "Shining",
     tagline: "E-commerce website",
     accentClass: "bg-red-600",
     desc: "An online clothing store — shoppers pick a size and colour per item, stock is tracked separately for every variant, and checkout runs through Stripe.",

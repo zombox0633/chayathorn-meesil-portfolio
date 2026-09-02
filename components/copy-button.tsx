@@ -1,6 +1,6 @@
 "use client";
 
-import { toastManager } from "@/components/ui/toast";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 function CopyIcon() {
@@ -30,6 +30,8 @@ export function CopyButton({
   label: string;
   className?: string;
 }) {
+  const [copied, setCopied] = useState(false);
+
   const copy = async () => {
     if (!navigator.clipboard) return;
     try {
@@ -37,7 +39,8 @@ export function CopyButton({
     } catch {
       return; // permission denied
     }
-    toastManager.add({ id: "copy", description: "Copied to clipboard", timeout: 2000 });
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -54,6 +57,9 @@ export function CopyButton({
         {value}
       </span>
       <CopyIcon />
+      <span role="status" aria-live="polite" className="sr-only">
+        {copied ? `${label} copied` : ""}
+      </span>
     </button>
   );
 }
