@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SECTIONS, getSection, pad, type SectionId } from "@/constraints/index";
 import { cn } from "@/lib/utils";
 
@@ -130,14 +130,16 @@ export function SectionLabel({
 
   const inner = (
     <>
-      <span className="tabular-nums">{page === undefined ? no : `${pad(page)} / ${no}`}</span>
-      <span aria-hidden className="h-px w-12 bg-border" />
+      <span className="text-xs tabular-nums sm:text-sm">
+        {page === undefined ? no : `${pad(page)} / ${no}`}
+      </span>
+      <span aria-hidden className="h-px w-4 shrink-0 bg-border sm:w-12" />
     </>
   );
 
   if (page !== undefined && page > 1) {
     return (
-      <div className="flex items-center gap-4 text-sm text-muted-foreground">
+      <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground sm:gap-4 sm:text-sm">
         {inner}
         <a
           href={`#${section}`}
@@ -145,9 +147,9 @@ export function SectionLabel({
             e.preventDefault();
             goToPage(section, 1);
           }}
-          className="group flex w-fit items-center gap-4 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          className="group flex w-fit min-w-0 items-center text-muted-foreground transition-colors hover:text-foreground"
         >
-          <h2 className="text-sm font-normal tracking-widest uppercase underline-offset-4 group-hover:underline">
+          <h2 className="truncate text-xs font-normal tracking-widest uppercase underline-offset-4 group-hover:underline sm:text-sm">
             {title ?? label}
           </h2>
         </a>
@@ -156,9 +158,9 @@ export function SectionLabel({
   }
 
   return (
-    <div className="flex items-center gap-4 text-sm text-muted-foreground">
+    <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground sm:gap-4 sm:text-sm">
       {inner}
-      <h2 className="text-sm font-normal tracking-widest uppercase underline-offset-4 group-hover:underline">
+      <h2 className="truncate text-xs font-normal tracking-widest uppercase underline-offset-4 group-hover:underline sm:text-sm">
         {title ?? label}
       </h2>
     </div>
@@ -170,7 +172,7 @@ export function PageNav({ section, page }: { section: SectionId; page: number })
   const last = pages.length + 1; // overview (01) + one column per page entry
 
   return (
-    <div className="flex items-center gap-6 text-sm tracking-widest text-muted-foreground uppercase">
+    <div className="flex items-center gap-3 pr-2 text-xs tracking-widest text-muted-foreground uppercase sm:gap-6 sm:pr-0 sm:text-sm">
       {page > 1 && (
         <button
           type="button"
@@ -178,7 +180,9 @@ export function PageNav({ section, page }: { section: SectionId; page: number })
           aria-label="Previous page"
           className="group flex items-center gap-2 transition-colors hover:text-foreground"
         >
-          <span aria-hidden>←</span>
+          <span aria-hidden className="inline-block leading-none lg:text-lg">
+            ←
+          </span>
           <span className="underline-offset-4 group-hover:underline">Prev</span>
         </button>
       )}
@@ -190,7 +194,7 @@ export function PageNav({ section, page }: { section: SectionId; page: number })
           className="group flex items-center gap-2 transition-colors hover:text-foreground"
         >
           <span className="underline-offset-4 group-hover:underline">Next</span>
-          <span aria-hidden className="hint-arrow inline-block text-lg">
+          <span aria-hidden className="hint-arrow inline-block leading-none lg:text-lg">
             →
           </span>
         </button>
@@ -212,15 +216,13 @@ export function Cell({
   label,
   children,
   className,
-  style,
 }: {
   label?: string;
   children: ReactNode;
   className?: string;
-  style?: CSSProperties;
 }) {
   return (
-    <div className={cn("flex flex-col gap-2 bg-background p-5 sm:p-6", className)} style={style}>
+    <div className={cn("flex flex-col gap-2 bg-background p-5 sm:p-6", className)}>
       {label && (
         <span className="text-xs tracking-widest text-muted-foreground uppercase">{label}</span>
       )}
@@ -236,7 +238,7 @@ export function TagList({ items }: { items: readonly string[] }) {
       {items.map((item) => (
         <li
           key={item}
-          className="border border-border px-3 py-1 text-sm text-muted-foreground transition-colors hover:bg-foreground hover:text-background"
+          className="border border-border px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-foreground hover:text-background lg:text-sm"
         >
           {item}
         </li>

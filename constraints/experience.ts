@@ -1,7 +1,7 @@
 export type Job = {
   role: string;
   company: string;
-  accent: string;
+  accentClass: string;
   period: string;
   location: string;
   stack: readonly string[];
@@ -12,7 +12,7 @@ export const EXPERIENCE = [
   {
     role: "Full Stack Developer",
     company: "TV Direct",
-    accent: "#b91c1c",
+    accentClass: "bg-red-700",
     period: "December 2025 – Present",
     location: "Bangkok, Thailand",
     stack: [
@@ -38,7 +38,7 @@ export const EXPERIENCE = [
   {
     role: "Programmer",
     company: "Meesilp Service Limited Partnership",
-    accent: "#047857",
+    accentClass: "bg-emerald-700",
     period: "August 2024 – December 2025",
     location: "Ayutthaya, Thailand",
     stack: [
@@ -59,7 +59,7 @@ export const EXPERIENCE = [
   {
     role: "Intern Back End Developer",
     company: "Team Precision Public Company Limited",
-    accent: "#1d4ed8",
+    accentClass: "bg-blue-700",
     period: "July 2019 – October 2019",
     location: "Pathum Thani, Thailand",
     stack: ["C#", "Python", "K2 Workflow"],

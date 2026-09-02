@@ -1,7 +1,7 @@
 export type Project = {
   name: string;
   tagline: string;
-  accent: string;
+  accentClass: string;
   desc: string;
   stack: readonly string[];
   links?: Readonly<Partial<Record<"site" | "frontend" | "backend", string>>>;
@@ -11,9 +11,9 @@ export const PROJECTS = [
   {
     name: "Simple Bank",
     tagline: "Transactional Banking",
-    accent: "#2563eb",
-    desc: "A digital banking service for managing accounts, recording balance changes, and processing concurrent transfers safely. It supports Google Single Sign-On through OAuth 2.0 and OpenID Connect, prevents duplicate transactions, and uses CI/CD for automated testing and deployment.",
-    stack: ["Golang", "Gin", "PostgreSQL", "sqlc", "Redis", "gRPC", "Docker", "Kubernetes", "AWS"],
+    accentClass: "bg-blue-600",
+    desc: "Built a digital banking service that manages accounts and balance records, handles concurrent transfers safely, and prevents duplicate transactions. Added Google SSO with OAuth 2.0 and OIDC, plus CI/CD for automated testing and deployment.",
+    stack: ["Golang", "Gin", "PostgreSQL", "Redis", "gRPC", "Docker", "Kubernetes", "AWS"],
     links: {
       backend: "https://github.com/zombox0633/e-commerce-backend",
     },
@@ -21,7 +21,7 @@ export const PROJECTS = [
   {
     name: "Medical Form",
     tagline: "Real-time Patient Intake",
-    accent: "#14b8a6",
+    accentClass: "bg-teal-500",
     desc: "A real-time patient intake system that syncs validated form updates to a live staff queue through Web Socket",
     stack: ["TypeScript", "Next.js", "Tailwind CSS", "Socket.io", "Zod", "Node.js"],
     links: {
@@ -32,7 +32,7 @@ export const PROJECTS = [
   {
     name: "SHINING",
     tagline: "E-commerce website",
-    accent: "#e52123",
+    accentClass: "bg-red-600",
     desc: "An online clothing store — shoppers pick a size and colour per item, stock is tracked separately for every variant, and checkout runs through Stripe.",
     stack: ["TypeScript", "React.js", "Tailwind CSS", "Zustand", "Express.js", "MongoDB"],
     links: {
@@ -44,7 +44,7 @@ export const PROJECTS = [
   {
     name: "Global Times",
     tagline: "World clock & weather app",
-    accent: "#d97706",
+    accentClass: "bg-amber-600",
     desc: "Shows the current time by timezone for places around the world, alongside local weather detail pulled from the OpenWeatherMap API.",
     stack: [
       "TypeScript",
@@ -64,7 +64,7 @@ export const PROJECTS = [
   {
     name: "Nearest BTS",
     tagline: "Geolocation API",
-    accent: "#00482e",
+    accentClass: "bg-emerald-900",
     desc: "An API that takes a user's latitude and longitude, works out which BTS Skytrain station is nearest, and returns the distance and travel time to reach it.",
     stack: ["Golang", "Fiber", "MongoDB"],
     links: {

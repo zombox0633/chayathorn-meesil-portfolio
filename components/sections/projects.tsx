@@ -1,11 +1,12 @@
 import { CONTACT, PROJECTS } from "@/constraints/index";
 import { Cell, CellGrid, PageLink, PageNav, Panel, SectionLabel, TagList } from "./grid";
+import { cn } from "@/lib/utils";
 
 // Row: overview list (col 1) → one page per project → a GitHub closing page.
 export function Projects() {
   return (
     <>
-      <Panel>
+      <Panel className="gap-6 py-12">
         <div className="flex max-w-5xl items-center justify-between gap-4">
           <SectionLabel section="projects" page={1} />
           <PageNav section="projects" page={1} />
@@ -16,45 +17,38 @@ export function Projects() {
               key={p.name}
               section="projects"
               page={i + 2}
-              className="flex flex-col gap-1 py-6 hover:cursor-pointer sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+              className="flex flex-col gap-1 py-4 hover:cursor-pointer sm:flex-row sm:items-baseline sm:gap-8"
             >
               <div className="flex items-baseline gap-3">
                 <div>
-                  <h3 className="text-2xl text-foreground">{p.name}</h3>
-                  <p className="text-muted-foreground">{p.tagline}</p>
+                  <h3 className="text-xl text-foreground sm:text-2xl">{p.name}</h3>
+                  <p className="text-sm text-muted-foreground sm:text-base">{p.tagline}</p>
                 </div>
               </div>
-              <span className="flex shrink-0 items-center gap-2 text-xs tracking-widest text-muted-foreground uppercase transition-colors group-hover:text-foreground">
-                View details
-                <span aria-hidden>→</span>
-              </span>
             </PageLink>
           ))}
         </div>
-        <p className="text-sm tracking-widest text-muted-foreground uppercase">
+        <p className="text-xs tracking-widest text-muted-foreground uppercase sm:text-sm">
           Open a project, scroll, or use the arrow keys
         </p>
       </Panel>
 
       {PROJECTS.map((p, i) => (
-        <Panel key={p.name} className="gap-6 py-16 sm:py-28">
-          <div className="flex max-w-5xl items-center justify-between gap-4">
+        <Panel key={p.name} className="justify-center gap-6 py-12">
+          <div className="flex w-full max-w-5xl items-center justify-between gap-4 self-center">
             <SectionLabel section="projects" page={i + 2} />
             <PageNav section="projects" page={i + 2} />
           </div>
-          <CellGrid className="max-w-5xl sm:grid-cols-2">
-            <div
-              style={{ backgroundColor: p.accent }}
-              className="flex flex-col gap-1 p-6 sm:col-span-2 sm:p-10"
-            >
-              <h3 className="text-3xl tracking-tight text-white uppercase sm:text-5xl lg:text-6xl">
+          <CellGrid className="min-h-[clamp(28rem,70dvh,32rem)] w-full max-w-5xl self-center sm:grid-cols-2">
+            <div className={cn("flex flex-col gap-1 p-6 sm:col-span-2 sm:p-10", p.accentClass)}>
+              <h3 className="text-3xl tracking-tight text-white uppercase md:text-5xl lg:text-6xl">
                 {p.name}
               </h3>
               <p className="font-bold text-white">{p.tagline}</p>
             </div>
 
             <Cell label="About" className="sm:col-span-2">
-              <p className="text-base text-muted-foreground sm:text-lg">{p.desc}</p>
+              <p className="text-sm text-muted-foreground sm:text-base">{p.desc}</p>
             </Cell>
             <Cell label="Stack" className={p.links ? undefined : "sm:col-span-2"}>
               <TagList items={p.stack} />

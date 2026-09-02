@@ -1,10 +1,11 @@
 import { EXPERIENCE } from "@/constraints/index";
 import { Cell, CellGrid, PageLink, PageNav, Panel, SectionLabel, TagList } from "./grid";
+import { cn } from "@/lib/utils";
 
 export function Experience() {
   return (
     <>
-      <Panel>
+      <Panel className="gap-6 py-12">
         <div className="flex max-w-5xl items-center justify-between gap-4">
           <SectionLabel section="experience" page={1} />
           <PageNav section="experience" page={1} />
@@ -15,37 +16,29 @@ export function Experience() {
               key={e.role}
               section="experience"
               page={i + 2}
-              className="flex flex-col gap-1 py-6 hover:cursor-pointer sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+              className="flex flex-col gap-2 py-4 hover:cursor-pointer sm:flex-row sm:items-baseline sm:gap-8"
             >
               <div>
-                <h3 className="text-2xl text-foreground">{e.role}</h3>
+                <h3 className="text-xl text-foreground sm:text-2xl">{e.role}</h3>
                 <p className="text-muted-foreground">{e.company}</p>
               </div>
-              <span className="flex shrink-0 items-center gap-2 text-xs tracking-widest text-muted-foreground uppercase transition-colors group-hover:text-foreground">
-                View details
-                <span aria-hidden>→</span>
-              </span>
             </PageLink>
           ))}
         </div>
-        <p className="text-sm tracking-widest text-muted-foreground uppercase">
+        <p className="text-xs tracking-widest text-muted-foreground uppercase sm:text-sm">
           Open a role, scroll, or use the arrow keys
         </p>
       </Panel>
 
       {EXPERIENCE.map((e, i) => (
-        <Panel key={e.role} className="gap-6 py-16 sm:py-28">
-          <div className="flex max-w-5xl items-center justify-between gap-4">
+        <Panel key={e.role} className="justify-center gap-6 py-12">
+          <div className="flex w-full max-w-5xl items-center justify-between gap-4 self-center">
             <SectionLabel section="experience" page={i + 2} />
             <PageNav section="experience" page={i + 2} />
           </div>
-          <CellGrid className="max-w-5xl sm:grid-cols-[1fr_1.8fr]">
-            <Cell
-              label="Role"
-              className="[&>span:first-child]:text-white/70"
-              style={{ backgroundColor: e.accent }}
-            >
-              <h3 className="text-2xl tracking-tight text-white sm:text-3xl">{e.role}</h3>
+          <CellGrid className="min-h-[clamp(28rem,70dvh,32rem)] w-full max-w-5xl self-center sm:grid-cols-[1fr_1.8fr]">
+            <Cell label="Role" className={cn(e.accentClass, "[&>span:first-child]:text-white/70")}>
+              <h3 className="text-xl tracking-tight text-white sm:text-3xl">{e.role}</h3>
               <p className="text-white/80">{e.company}</p>
             </Cell>
             <Cell label="Period">
@@ -55,12 +48,12 @@ export function Experience() {
               <p className="text-foreground">{e.location}</p>
             </Cell>
 
-            <Cell label="Highlights" className="sm:col-start-2 sm:row-span-3 sm:row-start-1">
-              <ul className="flex flex-col gap-3 text-base text-muted-foreground">
+            <Cell label="Description" className="sm:col-start-2 sm:row-span-3 sm:row-start-1">
+              <ul className="flex flex-col gap-3 pt-2 text-base text-muted-foreground">
                 {e.summary.map((line) => (
                   <li key={line} className="flex gap-4">
                     <span aria-hidden className="mt-3 h-px w-4 shrink-0 bg-grid-line" />
-                    <span>{line}</span>
+                    <span className="text-sm lg:text-base">{line}</span>
                   </li>
                 ))}
               </ul>

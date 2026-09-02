@@ -157,14 +157,16 @@
   }
 }
 
-/* ponytail: vertical snap = one section per scroll; scroll-padding clears the fixed navbar.
-   mandatory = hard snap every scroll; switch to `y proximity` if tall panels feel trapped. */
+/* One full-height row per vertical snap. A root scroll-padding offset would make
+   each 100dvh row start below the viewport while its bottom extends past it. */
 html {
   scroll-snap-type: y mandatory;
-  /* Matches the 3rem navbar plus a little air. Not decoration: without it a
-     focused element scrolled to by keyboard lands underneath the fixed bar
-     (WCAG 2.4.11 Focus Not Obscured). */
-  scroll-padding-top: 3.5rem;
+}
+
+/* Keep keyboard-focused controls clear of the fixed navbar without shifting
+   the snap viewport used by the full-height rows. */
+:where(a, button, [tabindex]):focus-visible {
+  scroll-margin-top: 3.5rem;
 }
 
 /* Guarded — an unguarded smooth scroll animates the full height of a 16-panel
