@@ -23,7 +23,7 @@ export const PROJECTS = [
     tagline: "Real-time Patient Intake",
     accentClass: "bg-teal-500",
     desc: "A real-time patient intake system that syncs validated form updates to a live staff queue through Web Socket",
-    stack: ["TypeScript", "Next.js", "Tailwind CSS", "Socket.io", "Zod", "Node.js"],
+    stack: ["TypeScript", "NestJS", "Tailwind CSS", "Socket.io", "Zod", "Node.js"],
     links: {
       site: "https://agnos-next.onrender.com/",
       frontend: "https://github.com/zombox0633/agnos-next",
@@ -34,7 +34,7 @@ export const PROJECTS = [
     tagline: "E-commerce website",
     accentClass: "bg-red-600",
     desc: "An online clothing store — shoppers pick a size and colour per item, stock is tracked separately for every variant, and checkout runs through Stripe.",
-    stack: ["TypeScript", "React.js", "Tailwind CSS", "Zustand", "Express.js", "MongoDB"],
+    stack: ["TypeScript", "React", "Tailwind CSS", "Zustand", "Express.js", "MongoDB"],
     links: {
       site: "https://e-commerce-frontend-smoky-ten.vercel.app",
       frontend: "https://github.com/zombox0633/e-commerce-frontend",
@@ -48,7 +48,7 @@ export const PROJECTS = [
     desc: "Shows the current time by timezone for places around the world, alongside local weather detail pulled from the OpenWeatherMap API.",
     stack: [
       "TypeScript",
-      "React.js",
+      "React",
       "Tailwind CSS",
       "Redux",
       "Java",

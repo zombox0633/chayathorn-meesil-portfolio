@@ -6,7 +6,7 @@ export type About = {
 export const ABOUT: About = {
   headline: "I build full-stack products end to end.",
   paragraphs: [
-    "Full Stack Developer specializing in TypeScript across frontend and backend, working with Next.js, SvelteKit, and NestJs.",
+    "Full Stack Developer specializing in TypeScript across frontend and backend, working with Next.js, SvelteKit, and NestJS.",
     "Experienced in building an enterprise e-commerce and ERP system, covering UI development, REST APIs, and database design.",
   ],
 };

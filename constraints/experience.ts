@@ -43,7 +43,7 @@ export const EXPERIENCE = [
     location: "Ayutthaya, Thailand",
     stack: [
       "TypeScript",
-      "React.js",
+      "React",
       "Tailwind CSS",
       "Zustand",
       "NestJS",
