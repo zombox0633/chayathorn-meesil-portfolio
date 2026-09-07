@@ -15,7 +15,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Check out repository
@@ -39,4 +39,5 @@ jobs:
         run: npm test
 
       - name: Audit dependencies
+        timeout-minutes: 3
         run: npm audit --audit-level=high
